@@ -1,0 +1,23 @@
+# Build leftovers
+*.o
+*.obj
+*.exe~
+*.tmp
+*.log
+
+# Old / backup files
+*_old.*
+*.bak
+
+# Code::Blocks / IDE files
+*.layout
+*.depend
+bin/
+obj/
+.vscode/
+.idea/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

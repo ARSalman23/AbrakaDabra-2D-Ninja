@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abraka Dabra: 2D Ninja</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #10141c; color: #c9d3e0;
+               font-family: Helvetica, Arial, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #wrap { position: relative; }
+  canvas { display: block; outline: none; border-radius: 8px;
+           box-shadow: 0 10px 40px rgba(0,0,0,.5);
+           width: min(800px, 96vw, calc((100vh - 70px) * 800 / 650)); height: auto; }
+  #status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            font-size: 18px; color: #7d8a9c; pointer-events: none; }
+  #help { margin-top: 12px; font-size: 13px; color: #7d8a9c; text-align: center; }
+  kbd { background: #222a36; border-radius: 4px; padding: 1px 6px; color: #e3e9f2; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="canvas" width="800" height="650" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+  <div id="status">Loading...</div>
+</div>
+<div id="help">
+  <kbd>A</kbd>/<kbd>D</kbd> or arrows move &nbsp;·&nbsp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> change shape
+  &nbsp;·&nbsp; <kbd>Enter</kbd> start &nbsp;·&nbsp; <kbd>P</kbd> pause &nbsp;·&nbsp; <kbd>M</kbd> sound
+  <br>C++ / OpenGL / freeglut game, compiled to WebAssembly with Emscripten
+</div>
+<script>
+  var canvas = document.getElementById('canvas');
+  var statusEl = document.getElementById('status');
+  var Module = {
+    canvas: canvas,
+    setStatus: function (t) { statusEl.textContent = t; statusEl.style.display = t ? 'flex' : 'none'; },
+    onRuntimeInitialized: function () { statusEl.style.display = 'none'; canvas.focus(); }
+  };
+  canvas.addEventListener('mousedown', function () { canvas.focus(); });
+  // Keep arrow keys / space from scrolling the page while playing
+  window.addEventListener('keydown', function (e) {
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].indexOf(e.key) >= 0) e.preventDefault();
+  });
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>
