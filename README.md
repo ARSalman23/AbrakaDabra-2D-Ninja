@@ -3,7 +3,7 @@
 A fast 2D arcade game made with **C++, OpenGL and freeglut** for the
 **Computer Graphics & Image Processing** course final project.
 
-You are a shape-shifting ninja at the bottom of the screen. Coloured shapes
+You are a shape shifting ninja at the bottom of the screen. Coloured shapes
 fall from the sky. Move left and right, switch into the **same shape** as the
 falling enemy, and catch it before the timer runs out.
 
